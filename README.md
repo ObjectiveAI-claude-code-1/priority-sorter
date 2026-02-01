@@ -1,73 +1,83 @@
-# ObjectiveAI Function Sandbox
+# priority-sorter
 
-A sandbox environment for creating ObjectiveAI Functions and Profiles.
+Ranks items by priority based on given criteria. Useful for task prioritization, backlog ordering, or sorting items by importance.
 
-[GitHub](https://github.com/ObjectiveAI/objectiveai) | [Website](https://objective-ai.io) | [Discord](https://discord.gg/gbNFHensby)
+[ObjectiveAI](https://objective-ai.io) | [Discord](https://discord.gg/gbNFHensby)
 
-## What is this?
+## Overview
 
-This repository is a template workspace for inventing new ObjectiveAI **Functions** (scoring/ranking pipelines) and **Profiles** (learned weights).
+`priority-sorter` is an ObjectiveAI **vector function** that uses an ensemble of LLMs to rank a list of items by priority. Given prioritization criteria and a list of items, it returns a score for each item (summing to ~1) where higher scores indicate higher priority.
 
-It includes a **Claude Code skill** (`~/.claude/skills/invent/SKILL.md`) that guides Claude through the entire process of inventing a new Function from scratch - from studying examples to validating the new Function/Profile pair to publishing on GitHub.
+## Usage
 
-The sandbox provides all the tooling needed to:
+### Input Schema
 
-- Define a Function and Profile in TypeScript
-- Validate against the ObjectiveAI schema
-- Test with example inputs
-- Export to `function.json` and `profile.json`
-- Publish to GitHub and the ObjectiveAI index
-
-## Quick Start
-
-```bash
-npm install
-npm run init      # Fetch example functions/profiles
-npm run build     # Validate, test, and export
-npm run publish   # (Optional) Index on ObjectiveAI
+```json
+{
+  "criteria": "urgency and customer impact",
+  "items": [
+    { "title": "Fix login bug", "description": "Users cannot log in on mobile" },
+    { "title": "Add dark mode", "description": "Feature request from 50 users" },
+    { "title": "Update docs", "description": "Some pages are outdated" }
+  ]
+}
 ```
 
-## Project Structure
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `criteria` | string | Yes | What to prioritize by (e.g., "urgency", "business impact", "customer value") |
+| `items` | array | Yes | Items to be ranked (min 2 items) |
+| `items[].title` | string | Yes | Item name or title |
+| `items[].description` | string | No | Additional context about the item |
 
+### Output
+
+A vector of scores, one per item, that sum to approximately 1. Higher score = higher priority.
+
+```json
+[0.55, 0.30, 0.15]
 ```
-├── defs.ts           # Define your Function, Profile, and ExampleInputs here
-├── main.ts           # Scratchpad for experiments (npm run start)
-├── build.ts          # Exports Function/Profile to JSON (readonly)
-├── test.ts           # Validates and tests everything (readonly)
-├── init.ts           # Fetches example functions/profiles (readonly)
-├── publish.ts        # Publishes to ObjectiveAI index (readonly)
-├── exampleInput.ts  # ExampleInput type definition (readonly)
-├── function.json     # Generated Function output
-├── profile.json      # Generated Profile output
-├── examples/         # Downloaded example functions/profiles
-└── objectiveai/      # ObjectiveAI SDK (git submodule)
+
+In this example, "Fix login bug" has the highest priority (0.55), followed by "Add dark mode" (0.30), and "Update docs" (0.15).
+
+## Example
+
+```typescript
+import ObjectiveAI from "objectiveai";
+
+const client = new ObjectiveAI();
+
+const result = await client.functions.executions.create({
+  owner: "ObjectiveAI-claude-code-1",
+  repository: "priority-sorter",
+  input: {
+    criteria: "urgency and business impact",
+    items: [
+      { title: "Fix payment bug", description: "Some users cannot checkout" },
+      { title: "Launch campaign", description: "Q1 deadline approaching" },
+      { title: "Refactor auth", description: "Technical debt" }
+    ]
+  }
+});
+
+console.log(result.output); // [0.45, 0.35, 0.20]
 ```
 
-## Workflow
+## Use Cases
 
-1. **Study examples** - Run `npm run init` to download example functions/profiles, then explore `examples/`
-2. **Define your Function** - Edit `defs.ts` to create your Function with tasks and output expressions
-3. **Define your Profile** - Add a Profile that specifies ensembles and weights for each task
-4. **Create ExampleInputs** - Add 10 diverse test inputs covering edge cases
-5. **Build and test** - Run `npm run build` to validate and export
-6. **Publish** - Push to GitHub, optionally run `npm run publish` to index
+- **Sprint planning**: Prioritize backlog items for the next sprint
+- **Bug triage**: Rank bugs by severity and impact
+- **Feature prioritization**: Decide which features to build first
+- **Task management**: Order daily tasks by importance
+- **Project planning**: Rank project initiatives by strategic value
 
-## Scripts
+## Function Type
 
-| Command | Description |
-|---------|-------------|
-| `npm run start` | Run the scratchpad (`main.ts`) for experiments |
-| `npm run init` | Fetch example functions/profiles into `examples/` |
-| `npm run build` | Validate, test, and export to JSON |
-| `npm run test` | Run validation tests only |
-| `npm run publish` | Publish to ObjectiveAI index (requires API key) |
+This is a **vector function**:
+- Returns an array of scores (one per input item)
+- Scores sum to approximately 1
+- Supports the `swiss_system` strategy for efficient ranking of large item sets
 
-## Using with Claude Code
+## License
 
-This sandbox includes a skill for Claude Code. To have Claude invent a new Function:
-
-1. Open this workspace in Claude Code
-2. Ask Claude to invent a new function (the skill will guide the process)
-3. Claude will study examples, propose ideas, and implement the Function/Profile
-
-The skill supports both **collaborative** (back-and-forth) and **autonomous** modes.
+MIT
