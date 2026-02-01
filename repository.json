@@ -1,4 +1,4 @@
 {
-  "repository": "",
-  "repositoryDescription": ""
+  "repository": "priority-sorter",
+  "repositoryDescription": "Ranks items by priority based on given criteria. Useful for task prioritization, backlog ordering, or sorting items by importance."
 }

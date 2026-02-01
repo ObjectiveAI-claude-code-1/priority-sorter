@@ -1,12 +1,40 @@
 import { Functions } from "objectiveai";
 
 export const Function: Functions.RemoteFunction = {
-  type: "scalar.function",
+  type: "vector.function",
   input_maps: null,
-  description: "Placeholder function.",
+  description:
+    "Ranks items by priority based on given criteria. Useful for task prioritization, backlog ordering, or sorting items by importance.",
   changelog: null,
   input_schema: {
-    type: "integer",
+    type: "object",
+    properties: {
+      criteria: {
+        type: "string",
+        description:
+          "What to prioritize by (e.g., 'urgency and business impact')",
+      },
+      items: {
+        type: "array",
+        description: "Items to be ranked by priority",
+        minItems: 1,
+        items: {
+          type: "object",
+          properties: {
+            title: {
+              type: "string",
+              description: "Item name or title",
+            },
+            description: {
+              type: "string",
+              description: "Additional context about the item",
+            },
+          },
+          required: ["title"],
+        },
+      },
+    },
+    required: ["criteria", "items"],
   },
   tasks: [
     {
@@ -18,26 +46,28 @@ export const Function: Functions.RemoteFunction = {
           role: "user",
           content: {
             $jmespath:
-              "join('',['How much do you like the number ',to_string(input),'?'])",
+              "join('', ['Based on the following criteria: ', input.criteria, ', which item should be the highest priority?\n\nItems:\n- ', join('\n- ', input.items[].title)])",
           },
         },
       ],
       tools: null,
-      responses: [
-        {
-          $jmespath:
-            "join('',['I REALLY LOVE the number ',to_string(input),'!'])",
-        },
-        {
-          $jmespath: "join('',['Meh, ',to_string(input),' is okay I guess.'])",
-        },
-        {
-          $jmespath: "join('',['I HATE the number ',to_string(input),'!'])",
-        },
-      ],
+      responses: {
+        $jmespath: "input.items[].title",
+      },
     },
   ],
   output: {
-    $jmespath: "add(tasks[0].scores[0],multiply(tasks[0].scores[1],`0.5`))",
+    $jmespath: "tasks[0].scores",
+  },
+  output_length: {
+    $jmespath: "length(input.items)",
+  },
+  input_split: {
+    $jmespath:
+      "zip_map(&{criteria: @[1], items: [@[0]]}, [input.items, repeat(input.criteria, length(input.items))])",
+  },
+  input_merge: {
+    $jmespath:
+      "{criteria: input[0].criteria, items: input[].items[]}",
   },
 };

@@ -1,7 +1,7 @@
 import { Functions } from "objectiveai";
 
 export const Profile: Functions.RemoteProfile = {
-  description: "Placeholder profile.",
+  description: "Default profile for priority-sorter. Uses a diverse ensemble of models for balanced priority ranking.",
   changelog: null,
   tasks: [
     {

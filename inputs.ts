@@ -1,204 +1,420 @@
 import { ExampleInput } from "./exampleInput";
 
 export const Inputs: ExampleInput[] = [
+  // 1. Two items with descriptions
   {
-    value: 5,
+    value: {
+      criteria: "business impact and urgency",
+      items: [
+        { title: "Launch marketing campaign", description: "Q1 deadline approaching" },
+        { title: "Fix payment bug", description: "Some users cannot checkout" },
+      ],
+    },
     compiledTasks: [
       {
         type: "vector.completion",
         messages: [
           {
             role: "user",
-            content: "How much do you like the number 5?",
+            content:
+              "Based on the following criteria: business impact and urgency, which item should be the highest priority?\n\nItems:\n- Launch marketing campaign\n- Fix payment bug",
           },
         ],
-        responses: [
-          "I REALLY LOVE the number 5!",
-          "Meh, 5 is okay I guess.",
-          "I HATE the number 5!",
-        ],
+        responses: ["Launch marketing campaign", "Fix payment bug"],
       },
     ],
-    outputLength: null,
+    outputLength: 2,
   },
+  // 2. Three items - classic task prioritization
   {
-    value: 10,
+    value: {
+      criteria: "customer impact",
+      items: [
+        { title: "Add dark mode", description: "Requested by 50 users" },
+        { title: "Fix login issue", description: "Affects 5% of users" },
+        { title: "Update documentation", description: "Some guides are outdated" },
+      ],
+    },
     compiledTasks: [
       {
         type: "vector.completion",
         messages: [
           {
             role: "user",
-            content: "How much do you like the number 10?",
+            content:
+              "Based on the following criteria: customer impact, which item should be the highest priority?\n\nItems:\n- Add dark mode\n- Fix login issue\n- Update documentation",
           },
         ],
-        responses: [
-          "I REALLY LOVE the number 10!",
-          "Meh, 10 is okay I guess.",
-          "I HATE the number 10!",
-        ],
+        responses: ["Add dark mode", "Fix login issue", "Update documentation"],
       },
     ],
-    outputLength: null,
+    outputLength: 3,
   },
+  // 3. Items without descriptions
   {
-    value: -3,
+    value: {
+      criteria: "importance for team productivity",
+      items: [
+        { title: "Set up CI/CD pipeline" },
+        { title: "Write unit tests" },
+        { title: "Refactor legacy code" },
+      ],
+    },
     compiledTasks: [
       {
         type: "vector.completion",
         messages: [
           {
             role: "user",
-            content: "How much do you like the number -3?",
+            content:
+              "Based on the following criteria: importance for team productivity, which item should be the highest priority?\n\nItems:\n- Set up CI/CD pipeline\n- Write unit tests\n- Refactor legacy code",
           },
         ],
-        responses: [
-          "I REALLY LOVE the number -3!",
-          "Meh, -3 is okay I guess.",
-          "I HATE the number -3!",
-        ],
+        responses: ["Set up CI/CD pipeline", "Write unit tests", "Refactor legacy code"],
       },
     ],
-    outputLength: null,
+    outputLength: 3,
   },
+  // 4. Mixed - some with descriptions, some without
   {
-    value: 21,
+    value: {
+      criteria: "risk reduction",
+      items: [
+        { title: "Security audit", description: "Annual compliance requirement" },
+        { title: "Backup system upgrade" },
+        { title: "Update dependencies", description: "Several have known vulnerabilities" },
+        { title: "Performance monitoring" },
+      ],
+    },
     compiledTasks: [
       {
         type: "vector.completion",
         messages: [
           {
             role: "user",
-            content: "How much do you like the number 21?",
+            content:
+              "Based on the following criteria: risk reduction, which item should be the highest priority?\n\nItems:\n- Security audit\n- Backup system upgrade\n- Update dependencies\n- Performance monitoring",
           },
         ],
-        responses: [
-          "I REALLY LOVE the number 21!",
-          "Meh, 21 is okay I guess.",
-          "I HATE the number 21!",
-        ],
+        responses: ["Security audit", "Backup system upgrade", "Update dependencies", "Performance monitoring"],
       },
     ],
-    outputLength: null,
+    outputLength: 4,
   },
+  // 5. Five items - larger set
   {
-    value: 0,
+    value: {
+      criteria: "revenue potential",
+      items: [
+        { title: "Premium tier launch", description: "New pricing model" },
+        { title: "Enterprise features", description: "SSO and audit logs" },
+        { title: "API improvements", description: "Better rate limits and docs" },
+        { title: "Mobile app", description: "iOS and Android" },
+        { title: "Referral program", description: "User growth initiative" },
+      ],
+    },
     compiledTasks: [
       {
         type: "vector.completion",
         messages: [
           {
             role: "user",
-            content: "How much do you like the number 0?",
+            content:
+              "Based on the following criteria: revenue potential, which item should be the highest priority?\n\nItems:\n- Premium tier launch\n- Enterprise features\n- API improvements\n- Mobile app\n- Referral program",
           },
         ],
-        responses: [
-          "I REALLY LOVE the number 0!",
-          "Meh, 0 is okay I guess.",
-          "I HATE the number 0!",
-        ],
+        responses: ["Premium tier launch", "Enterprise features", "API improvements", "Mobile app", "Referral program"],
       },
     ],
-    outputLength: null,
+    outputLength: 5,
   },
+  // 6. Personal task prioritization
   {
-    value: -7,
+    value: {
+      criteria: "deadline proximity and effort required",
+      items: [
+        { title: "Finish quarterly report", description: "Due tomorrow" },
+        { title: "Review pull requests", description: "3 PRs waiting" },
+        { title: "Prepare presentation", description: "Due next week" },
+      ],
+    },
     compiledTasks: [
       {
         type: "vector.completion",
         messages: [
           {
             role: "user",
-            content: "How much do you like the number -7?",
+            content:
+              "Based on the following criteria: deadline proximity and effort required, which item should be the highest priority?\n\nItems:\n- Finish quarterly report\n- Review pull requests\n- Prepare presentation",
           },
         ],
-        responses: [
-          "I REALLY LOVE the number -7!",
-          "Meh, -7 is okay I guess.",
-          "I HATE the number -7!",
-        ],
+        responses: ["Finish quarterly report", "Review pull requests", "Prepare presentation"],
       },
     ],
-    outputLength: null,
+    outputLength: 3,
   },
+  // 7. Simple criteria, many items
   {
-    value: 12154235,
+    value: {
+      criteria: "cost effectiveness",
+      items: [
+        { title: "Cloud migration" },
+        { title: "Hire contractors" },
+        { title: "Buy new tools" },
+        { title: "Train existing team" },
+        { title: "Outsource QA" },
+        { title: "Automate testing" },
+      ],
+    },
     compiledTasks: [
       {
         type: "vector.completion",
         messages: [
           {
             role: "user",
-            content: "How much do you like the number 12154235?",
+            content:
+              "Based on the following criteria: cost effectiveness, which item should be the highest priority?\n\nItems:\n- Cloud migration\n- Hire contractors\n- Buy new tools\n- Train existing team\n- Outsource QA\n- Automate testing",
           },
         ],
-        responses: [
-          "I REALLY LOVE the number 12154235!",
-          "Meh, 12154235 is okay I guess.",
-          "I HATE the number 12154235!",
-        ],
+        responses: ["Cloud migration", "Hire contractors", "Buy new tools", "Train existing team", "Outsource QA", "Automate testing"],
       },
     ],
-    outputLength: null,
+    outputLength: 6,
   },
+  // 8. Technical debt prioritization
   {
-    value: -4636,
+    value: {
+      criteria: "impact on developer velocity",
+      items: [
+        { title: "Upgrade Node.js", description: "Currently on deprecated version" },
+        { title: "Add TypeScript", description: "Improve type safety" },
+      ],
+    },
     compiledTasks: [
       {
         type: "vector.completion",
         messages: [
           {
             role: "user",
-            content: "How much do you like the number -4636?",
+            content:
+              "Based on the following criteria: impact on developer velocity, which item should be the highest priority?\n\nItems:\n- Upgrade Node.js\n- Add TypeScript",
           },
         ],
-        responses: [
-          "I REALLY LOVE the number -4636!",
-          "Meh, -4636 is okay I guess.",
-          "I HATE the number -4636!",
-        ],
+        responses: ["Upgrade Node.js", "Add TypeScript"],
       },
     ],
-    outputLength: null,
+    outputLength: 2,
   },
+  // 9. Long descriptions
   {
-    value: 989898,
+    value: {
+      criteria: "strategic importance for company growth",
+      items: [
+        {
+          title: "International expansion",
+          description: "Open offices in Europe and Asia to capture new markets and diversify revenue streams",
+        },
+        {
+          title: "Product redesign",
+          description: "Complete UI/UX overhaul based on customer feedback to improve retention and reduce churn",
+        },
+        {
+          title: "Partnership program",
+          description: "Establish strategic partnerships with complementary service providers for mutual growth",
+        },
+      ],
+    },
     compiledTasks: [
       {
         type: "vector.completion",
         messages: [
           {
             role: "user",
-            content: "How much do you like the number 989898?",
+            content:
+              "Based on the following criteria: strategic importance for company growth, which item should be the highest priority?\n\nItems:\n- International expansion\n- Product redesign\n- Partnership program",
           },
         ],
-        responses: [
-          "I REALLY LOVE the number 989898!",
-          "Meh, 989898 is okay I guess.",
-          "I HATE the number 989898!",
-        ],
+        responses: ["International expansion", "Product redesign", "Partnership program"],
       },
     ],
-    outputLength: null,
+    outputLength: 3,
   },
+  // 10. Short simple criteria
   {
-    value: 42,
+    value: {
+      criteria: "fun",
+      items: [
+        { title: "Team hackathon" },
+        { title: "Office party" },
+        { title: "Game tournament" },
+        { title: "Lunch outing" },
+      ],
+    },
     compiledTasks: [
       {
         type: "vector.completion",
         messages: [
           {
             role: "user",
-            content: "How much do you like the number 42?",
+            content:
+              "Based on the following criteria: fun, which item should be the highest priority?\n\nItems:\n- Team hackathon\n- Office party\n- Game tournament\n- Lunch outing",
           },
         ],
-        responses: [
-          "I REALLY LOVE the number 42!",
-          "Meh, 42 is okay I guess.",
-          "I HATE the number 42!",
-        ],
+        responses: ["Team hackathon", "Office party", "Game tournament", "Lunch outing"],
       },
     ],
-    outputLength: null,
+    outputLength: 4,
+  },
+  // 11. Edge case - very long criteria
+  {
+    value: {
+      criteria: "balance between short-term wins and long-term strategic value while considering resource constraints and team capacity",
+      items: [
+        { title: "Quick bug fixes", description: "Low effort, immediate impact" },
+        { title: "Architecture overhaul", description: "High effort, future benefits" },
+      ],
+    },
+    compiledTasks: [
+      {
+        type: "vector.completion",
+        messages: [
+          {
+            role: "user",
+            content:
+              "Based on the following criteria: balance between short-term wins and long-term strategic value while considering resource constraints and team capacity, which item should be the highest priority?\n\nItems:\n- Quick bug fixes\n- Architecture overhaul",
+          },
+        ],
+        responses: ["Quick bug fixes", "Architecture overhaul"],
+      },
+    ],
+    outputLength: 2,
+  },
+  // 12. Empty description string (explicitly empty vs absent)
+  {
+    value: {
+      criteria: "priority",
+      items: [
+        { title: "Task with empty description", description: "" },
+        { title: "Task with normal description", description: "Normal" },
+      ],
+    },
+    compiledTasks: [
+      {
+        type: "vector.completion",
+        messages: [
+          {
+            role: "user",
+            content:
+              "Based on the following criteria: priority, which item should be the highest priority?\n\nItems:\n- Task with empty description\n- Task with normal description",
+          },
+        ],
+        responses: ["Task with empty description", "Task with normal description"],
+      },
+    ],
+    outputLength: 2,
+  },
+  // 13. Very long title
+  {
+    value: {
+      criteria: "feasibility",
+      items: [
+        { title: "Implement comprehensive user authentication system with multi-factor authentication, OAuth integration, and session management" },
+        { title: "Short task" },
+      ],
+    },
+    compiledTasks: [
+      {
+        type: "vector.completion",
+        messages: [
+          {
+            role: "user",
+            content:
+              "Based on the following criteria: feasibility, which item should be the highest priority?\n\nItems:\n- Implement comprehensive user authentication system with multi-factor authentication, OAuth integration, and session management\n- Short task",
+          },
+        ],
+        responses: ["Implement comprehensive user authentication system with multi-factor authentication, OAuth integration, and session management", "Short task"],
+      },
+    ],
+    outputLength: 2,
+  },
+  // 14. Single character strings (minimal edge case)
+  {
+    value: {
+      criteria: "X",
+      items: [
+        { title: "A" },
+        { title: "B" },
+      ],
+    },
+    compiledTasks: [
+      {
+        type: "vector.completion",
+        messages: [
+          {
+            role: "user",
+            content:
+              "Based on the following criteria: X, which item should be the highest priority?\n\nItems:\n- A\n- B",
+          },
+        ],
+        responses: ["A", "B"],
+      },
+    ],
+    outputLength: 2,
+  },
+  // 15. Special characters in strings
+  {
+    value: {
+      criteria: "user impact & feasibility (cost/benefit)",
+      items: [
+        { title: "Fix bug #123: login failure", description: "Users see 'Error 500' message" },
+        { title: "Add i18n support", description: "Support for Japanese and Korean" },
+      ],
+    },
+    compiledTasks: [
+      {
+        type: "vector.completion",
+        messages: [
+          {
+            role: "user",
+            content:
+              "Based on the following criteria: user impact & feasibility (cost/benefit), which item should be the highest priority?\n\nItems:\n- Fix bug #123: login failure\n- Add i18n support",
+          },
+        ],
+        responses: ["Fix bug #123: login failure", "Add i18n support"],
+      },
+    ],
+    outputLength: 2,
+  },
+  // 16. Larger array (10 items)
+  {
+    value: {
+      criteria: "urgency",
+      items: [
+        { title: "Item 1" },
+        { title: "Item 2" },
+        { title: "Item 3" },
+        { title: "Item 4" },
+        { title: "Item 5" },
+        { title: "Item 6" },
+        { title: "Item 7" },
+        { title: "Item 8" },
+        { title: "Item 9" },
+        { title: "Item 10" },
+      ],
+    },
+    compiledTasks: [
+      {
+        type: "vector.completion",
+        messages: [
+          {
+            role: "user",
+            content:
+              "Based on the following criteria: urgency, which item should be the highest priority?\n\nItems:\n- Item 1\n- Item 2\n- Item 3\n- Item 4\n- Item 5\n- Item 6\n- Item 7\n- Item 8\n- Item 9\n- Item 10",
+          },
+        ],
+        responses: ["Item 1", "Item 2", "Item 3", "Item 4", "Item 5", "Item 6", "Item 7", "Item 8", "Item 9", "Item 10"],
+      },
+    ],
+    outputLength: 10,
   },
 ];
